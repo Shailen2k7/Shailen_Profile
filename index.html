@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shailendra Pathak — Founder · Author · Health-Tech Builder</title>
+<meta name="description" content="Shailendra Pathak is a serial entrepreneur with 15+ years of experience, founder of Nutrolis AI Scriber, author of The Scalable Mindset, and guest lecturer at IIT Roorkee and UK universities.">
+<meta property="og:title" content="Shailendra Pathak — Founder · Author · Health-Tech Builder">
+<meta property="og:description" content="15+ years of entrepreneurship. Founder of Nutrolis AI Scriber. Author of The Scalable Mindset. Speaker at IIT Roorkee, FICCI, and UK universities.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shailendrapathak.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F6F2;
+  --card:#FFFFFF;
+  --ink:#141B2E;
+  --navy:#1B2440;
+  --line:rgba(20,27,46,0.10);
+  --gold:#B9861F;
+  --gold-bright:#D9A83A;
+  --gold-tint:rgba(185,134,31,0.10);
+  --muted:#5D6579;
+  --radius:18px;
+  --shadow:0 14px 40px rgba(20,27,46,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Manrope',sans-serif;
+  font-size:17px;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+::selection{background:var(--gold);color:#fff}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;line-height:1.12;letter-spacing:-0.01em;color:var(--ink)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.eyebrow{
+  font-family:'Space Mono',monospace;
+  font-size:12px;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:20px;
+}
+.eyebrow::before{content:'';width:36px;height:1px;background:var(--gold)}
+section{padding:100px 0;position:relative}
+.section-title{font-size:clamp(32px,4.4vw,50px);margin-bottom:16px}
+.section-lede{color:var(--muted);max-width:620px;font-size:18px}
+
+/* ---------- NAV ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  background:rgba(247,246,242,0.82);
+  border-bottom:1px solid var(--line);
+  transition:transform .35s ease;
+}
+.nav-inner{max-width:1120px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Fraunces',serif;font-size:20px}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:30px;font-size:14px;font-weight:600;color:var(--muted)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--ink)}
+.nav-cta{
+  font-size:13px;font-weight:700;padding:9px 18px;border-radius:100px;
+  background:var(--navy);color:#fff;transition:transform .2s, box-shadow .2s;
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(27,36,64,0.28)}
+.menu-btn{display:none;background:none;border:none;color:var(--ink);font-size:26px;cursor:pointer}
+
+/* ---------- HERO (fits one screen) ---------- */
+.hero{
+  min-height:100svh;
+  display:flex;align-items:center;
+  padding:96px 0 36px;
+  position:relative;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;width:100%}
+.hero h1{font-size:clamp(36px,5vw,60px);margin-bottom:20px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{color:var(--muted);font-size:17.5px;max-width:500px;margin-bottom:30px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 28px;border-radius:100px;font-weight:700;font-size:15px;
+  transition:transform .2s, box-shadow .2s, background .2s;
+}
+.btn-gold{background:var(--navy);color:#fff}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(27,36,64,0.3)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--ink);background:var(--card)}
+.btn-ghost:hover{border-color:var(--gold);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:38px;margin-top:40px;flex-wrap:wrap}
+.stat .num{font-family:'Fraunces',serif;font-size:30px;color:var(--gold)}
+.stat .lbl{font-size:12.5px;color:var(--muted);letter-spacing:0.04em}
+
+/* portrait */
+.portrait-frame{position:relative;justify-self:center}
+.portrait{
+  width:min(400px,78vw);aspect-ratio:4/5;border-radius:24px;
+  background:linear-gradient(160deg,#EDEBE3,#FFFFFF);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;
+  position:relative;overflow:hidden;
+}
+.portrait img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.ph-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;color:var(--muted);text-transform:uppercase}
+.ph-mark{font-family:'Fraunces',serif;font-size:60px;color:rgba(185,134,31,0.4)}
+.portrait-frame::after{
+  content:'';position:absolute;inset:-13px;border:1px solid var(--gold-tint);
+  border-radius:32px;pointer-events:none;
+}
+
+/* floating glyphs — signature element */
+.orbit{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.glyph{
+  position:absolute;width:52px;height:52px;border-radius:16px;
+  background:var(--card);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  animation:drift 9s ease-in-out infinite;
+  box-shadow:0 10px 26px rgba(20,27,46,0.10);
+}
+.glyph svg{width:23px;height:23px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.g1{top:18%;left:5%;animation-delay:0s}
+.g2{top:66%;left:3%;animation-delay:-3s}
+.g3{top:14%;right:7%;animation-delay:-1.5s}
+.g4{top:72%;right:5%;animation-delay:-4.5s}
+.g5{top:42%;right:27%;animation-delay:-6s;opacity:.55;transform:scale(.85)}
+@keyframes drift{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-16px) rotate(3deg)}
+}
+.hero-glow{
+  position:absolute;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(217,168,58,0.14),transparent 65%);
+  top:-160px;right:-160px;pointer-events:none;
+}
+
+/* ---------- MARQUEE ---------- */
+.marquee{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:18px 0;overflow:hidden;white-space:nowrap;background:var(--card);
+}
+.marquee-track{display:inline-block;animation:scroll 34s linear infinite}
+.marquee span{
+  font-family:'Space Mono',monospace;font-size:13px;letter-spacing:0.16em;
+  text-transform:uppercase;color:var(--muted);margin:0 34px;
+}
+.marquee b{color:var(--gold);font-weight:400}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- JOURNEY ---------- */
+.timeline{margin-top:60px;position:relative;padding-left:34px}
+.timeline::before{
+  content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1px;
+  background:linear-gradient(var(--gold),transparent);
+}
+.t-item{position:relative;padding-bottom:48px}
+.t-item:last-child{padding-bottom:0}
+.t-item::before{
+  content:'';position:absolute;left:-31px;top:8px;width:9px;height:9px;
+  border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px var(--gold-tint);
+}
+.t-year{font-family:'Space Mono',monospace;font-size:13px;color:var(--gold);letter-spacing:0.12em}
+.t-item h3{font-size:23px;margin:8px 0 8px}
+.t-item p{color:var(--muted);max-width:640px}
+.journey-grid{display:grid;grid-template-columns:1fr 0.85fr;gap:70px;align-items:start}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:sticky;top:110px}
+.mosaic .tile{
+  aspect-ratio:1;border-radius:var(--radius);
+  background:linear-gradient(150deg,#EFEDE5,#FFFFFF);
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  display:flex;align-items:flex-end;padding:14px;overflow:hidden;position:relative;
+}
+.mosaic .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mosaic .tile:nth-child(2){transform:translateY(26px)}
+.mosaic .tile:nth-child(3){transform:translateY(-10px)}
+.mosaic .tile:nth-child(4){transform:translateY(16px)}
+.tile .ph-label{position:relative;z-index:1}
+
+/* ---------- VENTURES ---------- */
+#ventures{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.venture-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:56px}
+.v-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:24px;
+  padding:42px 38px;position:relative;overflow:hidden;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.v-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.v-tag{
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+  padding:6px 14px;border-radius:100px;display:inline-block;margin-bottom:24px;
+}
+.v-tag.now{background:var(--gold-tint);color:var(--gold);border:1px solid rgba(185,134,31,0.25)}
+.v-tag.past{background:rgba(20,27,46,0.05);color:var(--muted);border:1px solid var(--line)}
+.v-card h3{font-size:29px;margin-bottom:13px}
+.v-card p{color:var(--muted);margin-bottom:24px}
+.v-metric{font-family:'Fraunces',serif;font-size:22px;color:var(--gold)}
+.v-metric-lbl{font-size:13px;color:var(--muted)}
+.v-link{
+  display:inline-flex;align-items:center;gap:8px;margin-top:24px;
+  font-weight:700;font-size:14px;color:var(--gold);
+}
+.v-link svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .2s}
+.v-link:hover svg{transform:translateX(4px)}
+
+/* ---------- SPEAKING ---------- */
+.speak-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.s-card{
+  border-radius:var(--radius);border:1px solid var(--line);
+  background:var(--card);overflow:hidden;box-shadow:0 4px 18px rgba(20,27,46,0.05);
+  transition:transform .3s ease, box-shadow .3s ease;
+  display:flex;flex-direction:column;
+}
+.s-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.s-card.featured{grid-column:span 3;display:grid;grid-template-columns:1.1fr 1fr;min-height:330px}
+.s-photo{
+  background:linear-gradient(150deg,#EDEBE3,#F9F8F4);
+  min-height:190px;display:flex;align-items:center;justify-content:center;
+  position:relative;flex-direction:column;gap:8px;
+}
+.s-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s-card.featured .s-photo img{object-position:center 22%}
+.s-body{padding:24px}
+.s-card.featured .s-body{padding:42px;display:flex;flex-direction:column;justify-content:center}
+.s-date{font-family:'Space Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:0.12em;margin-bottom:8px}
+.s-card h3{font-size:20px;margin-bottom:8px}
+.s-card.featured h3{font-size:29px}
+.s-card p{font-size:14.5px;color:var(--muted)}
+.s-badge{
+  display:inline-block;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;
+  text-transform:uppercase;color:var(--gold);border:1px solid rgba(185,134,31,0.3);
+  background:var(--gold-tint);
+  padding:5px 12px;border-radius:100px;margin-bottom:14px;width:fit-content;
+}
+
+/* ---------- BOOK ---------- */
+#book{background:var(--navy)}
+#book h2,#book .book-sub{color:#F5F1E6}
+#book .eyebrow{color:var(--gold-bright)}
+#book .eyebrow::before{background:var(--gold-bright)}
+#book p{color:#AEB4C6}
+.book-grid{display:grid;grid-template-columns:0.72fr 1.28fr;gap:70px;align-items:center}
+.book-cover{
+  aspect-ratio:2/3;max-width:320px;border-radius:8px;
+  background:linear-gradient(160deg,#26304F,#1B2440);
+  border:1px solid rgba(217,168,58,0.3);
+  box-shadow:24px 30px 60px rgba(0,0,0,0.4);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;
+  transform:rotate(-3deg);position:relative;overflow:hidden;
+  transition:transform .4s ease;
+}
+.book-cover:hover{transform:rotate(0deg) scale(1.02)}
+.book-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.book-cover .ph-label{color:#8A93A8}
+.book h2{font-size:clamp(32px,4vw,46px);margin-bottom:8px}
+.book-sub{font-family:'Fraunces',serif;font-style:italic;font-size:19px;margin-bottom:20px;color:var(--gold-bright)!important}
+.book p{max-width:560px;margin-bottom:32px}
+.store-row{display:flex;gap:14px;flex-wrap:wrap}
+.store{
+  padding:13px 26px;border-radius:100px;border:1px solid rgba(217,168,58,0.4);
+  font-weight:700;font-size:14px;color:#F5F1E6;transition:background .2s, transform .2s;
+}
+.store:hover{background:rgba(217,168,58,0.15);transform:translateY(-2px)}
+
+/* ---------- PRESS ---------- */
+.press-card{
+  margin-top:52px;border:1px solid var(--line);border-radius:24px;
+  padding:48px;background:var(--card);box-shadow:var(--shadow);
+  display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;
+  transition:transform .3s ease;
+}
+.press-card:hover{transform:translateY(-4px)}
+.press-mark{font-family:'Fraunces',serif;font-size:54px;color:var(--gold);line-height:1}
+.press-card h3{font-size:clamp(22px,2.8vw,30px);margin-bottom:10px}
+.press-card .meta{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.14em;color:var(--muted);text-transform:uppercase}
+
+/* ---------- CONTACT ---------- */
+.contact{text-align:center;padding:130px 0}
+.contact h2{font-size:clamp(36px,5.2vw,60px);margin-bottom:18px}
+.contact h2 em{font-style:italic;color:var(--gold)}
+.contact p{color:var(--muted);max-width:480px;margin:0 auto 40px}
+.contact-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+footer{
+  border-top:1px solid var(--line);padding:32px 0;
+  color:var(--muted);font-size:13px;
+}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+@media (prefers-reduced-motion:reduce){
+  .glyph,.marquee-track{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:920px){
+  .hero{min-height:auto;padding:110px 0 50px}
+  .hero-grid,.journey-grid,.venture-grid,.book-grid{grid-template-columns:1fr}
+  .speak-grid{grid-template-columns:1fr 1fr}
+  .s-card.featured{grid-column:span 2;grid-template-columns:1fr}
+  .press-card{grid-template-columns:1fr;text-align:left;padding:36px}
+  .mosaic{position:static;margin-top:20px}
+  .portrait-frame{order:-1}
+  .portrait{width:min(260px,60vw)}
+  section{padding:76px 0}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(247,246,242,0.98);border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:16px 28px;border-top:1px solid var(--line)}
+  .menu-btn{display:block}
+}
+@media (max-width:560px){
+  .speak-grid{grid-template-columns:1fr}
+  .s-card.featured{grid-column:span 1}
+  .hero-stats{gap:24px;margin-top:32px}
+  .hero h1{font-size:34px}
+  body{font-size:16px}
+}
+/* keep hero within one screen on shorter laptop displays */
+@media (min-width:921px) and (max-height:800px){
+  .hero{padding:88px 0 24px}
+  .hero h1{font-size:clamp(32px,4.4vw,50px);margin-bottom:16px}
+  .hero-sub{font-size:16px;margin-bottom:24px}
+  .hero-stats{margin-top:28px}
+  .portrait{width:min(340px,60vw)}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">Shailendra <span>Pathak</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#journey">Journey</a>
+      <a href="#ventures">Ventures</a>
+      <a href="#speaking">Speaking</a>
+      <a href="#book">Book</a>
+      <a href="#press">Press</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <a href="#contact" class="nav-cta">Get in Touch</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-glow"></div>
+  <div class="orbit" aria-hidden="true">
+    <div class="glyph g1"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+    <div class="glyph g2"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg></div>
+    <div class="glyph g3"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg></div>
+    <div class="glyph g4"><svg viewBox="0 0 24 24"><path d="M12 2l1.9 5.8L20 9.6l-5 3.9 1.7 6.1L12 16l-4.7 3.6L9 13.5 4 9.6l6.1-1.8z"/></svg></div>
+    <div class="glyph g5"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></div>
+  </div>
+
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Noida · London · Building globally</div>
+      <h1>Founder. Author.<br><em>Health-tech builder.</em></h1>
+      <p class="hero-sub">15+ years of entrepreneurship across EdTech and AI health technology. Currently building Nutrolis AI Scriber — AI that writes clinical documentation so doctors can focus on patients.</p>
+      <div class="hero-ctas">
+        <a href="#ventures" class="btn btn-gold">View My Work</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num">15+</div><div class="lbl">Years in entrepreneurship</div></div>
+        <div class="stat"><div class="num">$1M+</div><div class="lbl">ARR scaled at Grownmind</div></div>
+        <div class="stat"><div class="num">7+</div><div class="lbl">Speaking engagements</div></div>
+      </div>
+    </div>
+    <div class="portrait-frame">
+      <div class="portrait">
+        <img src="images/shailendra-headshot.jpg" alt="Shailendra Pathak">
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>IIT Roorkee <b>·</b></span><span>FICCI MSME Roundtable <b>·</b></span><span>University of East London <b>·</b></span><span>University of Sunderland in London <b>·</b></span><span>University of Portsmouth <b>·</b></span><span>Canada House <b>·</b></span><span>TiE India Internet Day <b>·</b></span><span>IIM Calcutta <b>·</b></span>
+    <span>IIT Roorkee <b>·</b></span><span>FICCI MSME Roundtable <b>·</b></span><span>University of East London <b>·</b></span><span>University of Sunderland in London <b>·</b></span><span>University of Portsmouth <b>·</b></span><span>Canada House <b>·</b></span><span>TiE India Internet Day <b>·</b></span><span>IIM Calcutta <b>·</b></span>
+  </div>
+</div>
+
+<!-- ================= JOURNEY ================= -->
+<section id="journey">
+  <div class="wrap journey-grid">
+    <div>
+      <div class="eyebrow reveal">The Journey</div>
+      <h2 class="section-title reveal">A builder's path, one decade at a time</h2>
+      <div class="timeline">
+        <div class="t-item reveal">
+          <div class="t-year">2014</div>
+          <h3>The first venture</h3>
+          <p>Started the entrepreneurial journey, learning to build businesses from the ground up in India's fast-moving startup landscape.</p>
+        </div>
+        <div class="t-item reveal">
+          <div class="t-year">2015 — 2024</div>
+          <h3>Grownmind — scaling EdTech globally</h3>
+          <p>Built and scaled an education technology company to $1M+ ARR, serving learners across borders and shaping a systems-first approach to growth.</p>
+        </div>
+        <div class="t-item reveal">
+          <div class="t-year">2022 — 2023</div>
+          <h3>IIM Calcutta</h3>
+          <p>Completed the Executive Programme in Strategy for Business Leaders (EPGSBL-04), sharpening the strategic lens that now drives every venture.</p>
+        </div>
+        <div class="t-item reveal">
+          <div class="t-year">2025</div>
+          <h3>The Scalable Mindset</h3>
+          <p>Published a book distilling a decade of building — how systems, discipline, and technology shape modern builders.</p>
+        </div>
+        <div class="t-item reveal">
+          <div class="t-year">Now</div>
+          <h3>Nutrolis AI Scriber</h3>
+          <p>Building an AI medical scribe that gives doctors their time back — clinical documentation written by AI, reviewed by clinicians, delivered in seconds.</p>
+        </div>
+      </div>
+    </div>
+    <div class="mosaic reveal" aria-label="Moments from the journey">
+      <div class="tile"><img src="images/london-1.jpg" alt="Networking event in London"></div>
+      <div class="tile"><img src="images/london-2.jpg" alt="London founder event"></div>
+      <div class="tile"><img src="images/london-3.jpg" alt="London event 2023"></div>
+      <div class="tile"><img src="images/london-4.jpg" alt="With founders in London"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VENTURES ================= -->
+<section id="ventures">
+  <div class="wrap">
+    <div class="eyebrow reveal">Ventures</div>
+    <h2 class="section-title reveal">Two chapters. One thread: <em style="color:var(--gold);font-style:italic">systems that scale.</em></h2>
+    <div class="venture-grid">
+      <div class="v-card reveal">
+        <span class="v-tag now">Current · Health-Tech</span>
+        <h3>Nutrolis AI Scriber</h3>
+        <p>An AI medical scribe for doctors. It listens to the consultation, transcribes it, structures the clinical note, and delivers it — so physicians spend their time on patients, not paperwork. Built AI-native from day one.</p>
+        <div class="v-metric">Doctor-first</div>
+        <div class="v-metric-lbl">Designed with and for practicing clinicians</div>
+        <a class="v-link" href="https://nutrolis.com" target="_blank" rel="noopener">Visit Nutrolis <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="v-card reveal">
+        <span class="v-tag past">2015 — 2024 · EdTech</span>
+        <h3>Grownmind</h3>
+        <p>An education technology company built from zero and scaled to $1M+ ARR with international customers. Grownmind proved the playbook: disciplined systems, lean teams, and technology doing the heavy lifting.</p>
+        <div class="v-metric">$1M+ ARR</div>
+        <div class="v-metric-lbl">Scaled across international markets</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section id="speaking">
+  <div class="wrap">
+    <div class="eyebrow reveal">Speaking &amp; Recognition</div>
+    <h2 class="section-title reveal">On stage, across two continents</h2>
+    <p class="section-lede reveal">Invited to speak at leading institutions in India and the UK on entrepreneurship, AI, and building careers like startups.</p>
+
+    <div class="speak-grid">
+      <!-- FEATURED: IIT Roorkee -->
+      <div class="s-card featured reveal">
+        <div class="s-photo">
+          <img src="images/iit-roorkee.jpg" alt="Shailendra Pathak as Distinguished Panelist at IIT Roorkee Cognizance 2026">
+        </div>
+        <div class="s-body">
+          <span class="s-badge">Distinguished Panelist</span>
+          <div class="s-date">15 March 2026</div>
+          <h3>IIT Roorkee — Cognizance 2026</h3>
+          <p>Invited as a Distinguished Panelist at Cognizance, the annual technical festival of IIT Roorkee — one of India's premier engineering institutions.</p>
+        </div>
+      </div>
+
+      <!-- FICCI -->
+      <div class="s-card reveal">
+        <div class="s-photo">
+          <img src="images/ficci-goyal.jpg" alt="Shailendra Pathak at the FICCI MSME Innovation Roundtable">
+        </div>
+        <div class="s-body">
+          <div class="s-date">2026</div>
+          <h3>FICCI MSME Innovation Roundtable</h3>
+          <p>Participated in the national innovation roundtable alongside Hon. Minister Piyush Goyal.</p>
+        </div>
+      </div>
+
+      <!-- UEL -->
+      <div class="s-card reveal">
+        <div class="s-photo">
+          <img src="images/uel.jpg" alt="Guest lecture at University of East London Docklands Campus">
+        </div>
+        <div class="s-body">
+          <div class="s-date">16 February 2026</div>
+          <h3>University of East London</h3>
+          <p>Guest lecture at the Docklands Campus, publicly endorsed by the UEL Career Zone.</p>
+        </div>
+      </div>
+
+      <!-- Sunderland -->
+      <div class="s-card reveal">
+        <div class="s-photo">
+          <img src="images/sunderland.jpg" alt="Guest lecture at University of Sunderland in London">
+        </div>
+        <div class="s-body">
+          <div class="s-date">17 &amp; 24 February 2026</div>
+          <h3>University of Sunderland in London</h3>
+          <p>Two invited sessions — the Career Startup Model and frameworks for Health &amp; Social Care.</p>
+        </div>
+      </div>
+
+      <!-- Portsmouth -->
+      <div class="s-card reveal">
+        <div class="s-photo">
+          <img src="images/portsmouth.jpg" alt="Guest lecture for the University of Portsmouth Digital Marketing programme">
+        </div>
+        <div class="s-body">
+          <div class="s-date">13 February 2026</div>
+          <h3>University of Portsmouth</h3>
+          <p>Invited guest speaker for the Digital Marketing programme, with a public faculty endorsement.</p>
+        </div>
+      </div>
+
+      <!-- Canada House -->
+      <div class="s-card reveal">
+        <div class="s-photo">
+          <img src="images/canada-house.jpg" alt="Canada House networking dinner with dignitaries">
+        </div>
+        <div class="s-body">
+          <div class="s-date">2 February 2026</div>
+          <h3>Canada House, London</h3>
+          <p>Invited to a diplomatic networking dinner hosted with H.E. Chris Cooter and Minister Luke Randall.</p>
+        </div>
+      </div>
+
+      <!-- TiE -->
+      <div class="s-card reveal">
+        <div class="s-photo">
+          <img src="images/tie-2026.jpg" alt="TiE India Internet Day 2026">
+        </div>
+        <div class="s-body">
+          <div class="s-date">2026</div>
+          <h3>TiE India Internet Day</h3>
+          <p>Attended as a Founder's Club member at India's flagship internet entrepreneurship summit.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOOK ================= -->
+<section id="book">
+  <div class="wrap book-grid">
+    <div class="reveal">
+      <div class="book-cover">
+        <img src="images/book-cover.jpg" alt="The Scalable Mindset by Shailendra Pathak — book cover">
+      </div>
+    </div>
+    <div class="book reveal">
+      <div class="eyebrow">The Book</div>
+      <h2>The Scalable Mindset</h2>
+      <div class="book-sub">How Systems, Discipline, and Technology Shape Modern Builders</div>
+      <p>A decade of building companies, distilled into a practical philosophy. The Scalable Mindset argues that great builders don't rely on motivation — they design systems that make growth inevitable. Published by Notion Press, available across India's major bookstores.</p>
+      <div class="store-row">
+        <a class="store" href="https://www.amazon.in/dp/B0GR1BB7BQ" target="_blank" rel="noopener">Buy on Amazon</a>
+        <a class="store" href="https://www.flipkart.com/search?q=the+scalable+mindset+shailendra+pathak" target="_blank" rel="noopener">Buy on Flipkart</a>
+        <a class="store" href="https://notionpress.com" target="_blank" rel="noopener">Notion Press</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRESS ================= -->
+<section id="press">
+  <div class="wrap">
+    <div class="eyebrow reveal">Press &amp; Writing</div>
+    <h2 class="section-title reveal">In the national conversation</h2>
+    <a class="press-card reveal" href="https://www.hindustantimes.com" target="_blank" rel="noopener">
+      <div class="press-mark">HT</div>
+      <div>
+        <div class="meta">Hindustan Times · Op-ed · 6 April 2026</div>
+        <h3>Why India's health care problem begins before the hospital</h3>
+        <p style="color:var(--muted);font-size:15px">An opinion piece on prevention-first health systems, published in one of India's largest national dailies.</p>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:13px;color:var(--gold);white-space:nowrap">Read →</div>
+    </a>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="justify-content:center">Get in Touch</div>
+    <h2 class="reveal">Let's build something <em>that scales.</em></h2>
+    <p class="reveal">For speaking invitations, collaborations, or a conversation about health-tech and entrepreneurship — reach out directly.</p>
+    <div class="contact-row reveal">
+      <a class="btn btn-gold" href="https://www.linkedin.com/in/shailendra-pathak/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn btn-ghost" href="https://wa.me/919999311087" target="_blank" rel="noopener">Message on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Shailendra Pathak. All rights reserved.</div>
+    <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em">FOUNDER · AUTHOR · BUILDER</div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Mobile menu
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+// Hide nav on scroll down, show on scroll up
+let lastY = 0;
+const nav = document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  const y = window.scrollY;
+  nav.style.transform = (y > 120 && y > lastY) ? 'translateY(-100%)' : 'translateY(0)';
+  lastY = y;
+},{passive:true});
+</script>
+</body>
+</html>
