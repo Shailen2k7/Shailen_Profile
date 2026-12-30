@@ -1231,6 +1231,30 @@ section{padding:76px 0}
 @media(min-width:821px) and (max-width:1399px){.hb1{left:-70px;top:34px}}
 @media(min-width:821px) and (max-width:1000px){.hb1{left:-88px}}
 
+/* the whole section fits one screen: the photo follows the window height */
+.hero .typed{margin-top:20px;font-size:19px}.hero .tw-pill{font-size:19px}
+.kc,.kc:hover,.kc:first-child,.kc:last-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:13px;align-items:center;padding:16px 16px 15px}
+.kc-ic{margin:0}.kc-t b{font-size:clamp(22px,2vw,28px);line-height:1.1}.kc-t b small{font-size:14px}.kc-t>span{margin-top:3px;font-size:12.8px;line-height:1.35;max-width:none}
+@media(min-width:821px){
+ .hero{display:flex;flex-direction:column;justify-content:center;min-height:min(calc(100svh - 68px),900px);padding:26px 0 18px}
+ .hero>.container{width:100%}
+ .hero-photo{width:clamp(210px,calc((100svh - 318px)*.8),420px)}
+ .kpanel{margin-top:clamp(20px,3.6vh,44px)}.kp-date{margin-top:12px}
+}
+@media(min-width:821px) and (max-width:1180px){.kc,.kc:hover,.kc:first-child,.kc:last-child{padding:14px 12px;gap:10px}.kc-ic{display:none}.kc-t b{font-size:23px}.kpanel{grid-template-columns:repeat(5,minmax(0,1fr))}.kc:nth-child(n+4){border-top:1px solid transparent}}
+@media(max-width:820px){.hero{padding:34px 0 36px}.hero .typed{font-size:17px}.hero .tw-pill{font-size:17px}.hero-ctas{margin-top:22px}}
+@media(max-width:540px){.kpanel{margin-top:28px}.kc,.kc:first-child,.kc:last-child{padding:13px 12px;gap:10px}.kc:not(:first-child) .kc-ic{display:none}}
+.kc,.kc:nth-child(n){min-width:0}
+@media(min-width:821px) and (max-width:1180px){.kpanel .kc:nth-child(n){grid-column:auto}.kc-t>span{font-size:12.3px}}
+@media(min-width:821px) and (max-height:700px){.hero{padding:18px 0 10px}.hero h1{margin-top:14px;font-size:clamp(38px,4.7vw,60px)}.hero-sub{margin-top:12px;font-size:18px}.hero .typed{margin-top:12px;font-size:17px}.hero .tw-pill{font-size:17px}.hero-ctas{margin-top:18px}.hero-ctas .btn{height:46px}.kpanel{margin-top:16px}.kc,.kc:hover,.kc:first-child,.kc:last-child{padding-top:12px;padding-bottom:11px}.kp-date{margin-top:8px;font-size:12px}}
+@media(max-width:820px){.hb2{display:flex;right:auto;left:14px;bottom:14px}}
+/* number cards sit lower, nearer the bottom of the screen */
+@media(min-width:821px){.hero{padding-bottom:28px}.kpanel{margin-top:clamp(34px,6.4vh,64px)}}
+@media(min-width:821px) and (max-height:700px){.hero{padding-bottom:18px}.kpanel{margin-top:32px}}
+
+.hero h1{margin-top:0}
+@media(min-width:821px) and (max-height:700px){.hero h1{margin-top:0}}
+
 :root{--c-plum:#1F67C7;--t-plum:#DCEAFD;--c-blue:#0A6F8A;--t-blue:#D7F0F7;}
 .hero.hero{background:radial-gradient(720px 560px at 82% 30%,#8B4DF0 0%,transparent 70%),radial-gradient(820px 420px at 36% 112%,#B23A8E 0%,transparent 78%),linear-gradient(135deg,#1F1147 0%,#33197A 50%,#46229C 100%)}.contact-box.contact-box{background:linear-gradient(120deg,#1F1147,#46229C 55%,#A53C97)}
 </style>
@@ -1267,22 +1291,18 @@ section{padding:76px 0}
   <div class="container">
     <div class="hero-grid">
       <div>
-        <p class="hero-name"><i class="pulse"></i><span class="hn">Shailendra Pathak · </span>Open to projects in Europe and the UK</p>
         <h1>Founder &amp; <span class="grad">AI Product Engineer</span></h1>
         <p class="hero-sub">Building production AI for healthcare and global mobility</p>
         <p class="typed" aria-live="polite">I build AI that <span class="tw-pill"><svg class="si"><use href="#i-spark"/></svg><span class="tw" id="typed">replies to clients on WhatsApp</span><i class="caret"></i></span></p>
-        <p class="hero-text">I work inside the business, find where time and money are lost, and build the AI system that fixes it. I design the architecture and write the code myself, and I stay until it is live and measured.</p>
         <div class="hero-ctas">
           <a href="#work" class="btn btn-primary">See my work <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a href="#engineering" class="btn btn-secondary">See how it is built</a>
         </div>
-        <p class="tools"><span>Built with</span><b>Claude</b><b>Next.js</b><b>Supabase</b><b>LiveKit</b><b>Deepgram</b><b>ElevenLabs</b></p>
       </div>
-      <div class="hero-photo"><img src="images/profile-cutout.webp" alt="Shailendra Pathak" fetchpriority="high" width="900" height="1124"><div class="hb hb1"><i class="chip-i a-green"><svg class="si"><use href="#i-bot"/></svg></i><span><b>17 AI agents</b><small>in production</small></span></div><div class="hb hb2"><i class="chip-i a-blue"><svg class="si"><use href="#i-cap"/></svg></i><span><b>Guest lecturer</b><small>4 UK universities</small></span></div></div>
+      <div class="hero-photo"><img src="images/profile-cutout.webp" alt="Shailendra Pathak" fetchpriority="high" width="900" height="1124"><div class="hb hb2"><i class="chip-i a-blue"><svg class="si"><use href="#i-cap"/></svg></i><span><b>Guest lecturer</b><small>4 UK universities</small></span></div></div>
     </div>
 
     <div class="kpanel" id="kpis"><div class="kc a-green"><i class="kc-ic"><svg class="si"><use href="#i-bot"/></svg></i><div class="kc-t"><b><span data-count data-live="allAgentsP">17+</span></b><span>AI agents in production</span></div></div><div class="kc a-teal"><i class="kc-ic"><svg class="si"><use href="#i-zap"/></svg></i><div class="kc-t"><b><span data-count data-live="automatedP">10,800+</span></b><span>messages sent by AI automation</span></div></div><div class="kc a-amber"><i class="kc-ic"><svg class="si"><use href="#i-clock"/></svg></i><div class="kc-t"><b><span data-count data-live="hoursP">350+</span><small>hrs</small></b><span>of team time saved</span></div></div><div class="kc a-blue"><i class="kc-ic"><svg class="si"><use href="#i-chat"/></svg></i><div class="kc-t"><b><span data-count data-live="conversationsP">4,400+</span></b><span>conversations in an agentic inbox</span></div></div><div class="kc a-plum"><i class="kc-ic"><svg class="si"><use href="#i-target"/></svg></i><div class="kc-t"><b><span data-count data-live="leadsP">5,600+</span></b><span>leads in an AI-run CRM</span></div></div></div>
-    <p class="kp-date">Totals from my live systems, as of <span data-asof>29 December 2026</span>. Time saved assumes 2 minutes for each message.</p>
   </div>
 </section>
 
